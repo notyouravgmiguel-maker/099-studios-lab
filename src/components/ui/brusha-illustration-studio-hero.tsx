@@ -1585,7 +1585,8 @@ const HeroSection = () => {
   return (
     <section
       id='top'
-      className='lm-card lm-grain bg-lm-card font-lm-sans text-lm-ink relative isolate flex w-full flex-col overflow-hidden antialiased'
+      style={{ backgroundColor: '#f8f6f1', color: '#121212' }}
+      className='lm-card lm-grain bg-lm-card font-lm-sans text-lm-ink relative flex w-full flex-col overflow-hidden antialiased'
     >
       <HeroNavbar />
       <HeroContent />
@@ -1725,12 +1726,14 @@ const BLOCK_CSS = `/* Theme tokens of the block, scoped to the component */
   aspect-ratio: 1424 / 457;
 }
 
-.lm-piece {
-  filter: url(#lumora-paper);
-}
+@media (hover: hover) and (pointer: fine) {
+  .lm-piece {
+    filter: url(#lumora-paper);
+  }
 
-.lm-piece.lm-piece-wide {
-  filter: url(#lumora-paper-wide);
+  .lm-piece.lm-piece-wide {
+    filter: url(#lumora-paper-wide);
+  }
 }
 
 .lm-touchable svg * {

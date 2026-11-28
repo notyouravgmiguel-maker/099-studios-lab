@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import Brusha from '@/components/ui/brusha-illustration-studio-hero'
 import SiteSections from '@/components/site/SiteSections'
 import { THEMES } from '@/components/site/theme'
@@ -12,6 +13,13 @@ export default function StudioPage() {
     description: '099 Studios by Miguel (Oladipo Araniseoluwa) in Akure, Nigeria — designing and shipping web platforms, mobile apps, and Vendl.',
     path: '/studio'
   })
+  useEffect(() => {
+    const prev = document.body.style.background
+    document.body.style.background = '#f8f6f1'
+    return () => {
+      document.body.style.background = prev
+    }
+  }, [])
   return (
     <main style={{ width: '100%', background: '#f8f6f1', color: '#121212' }}>
       <Brusha
