@@ -13,7 +13,7 @@ export default function StudioPage() {
     path: '/studio'
   })
   return (
-    <main style={{ width: '100%' }}>
+    <main style={{ width: '100%', background: '#f8f6f1', color: '#121212' }}>
       <Brusha
         brand='099 Studios'
         logo={{ src: '/brand/logo-dark.webp', alt: '099 Studios', width: 2000, height: 560, letterEdges: LOGO_LETTER_EDGES }}

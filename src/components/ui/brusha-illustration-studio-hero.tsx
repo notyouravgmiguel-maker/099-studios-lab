@@ -1306,7 +1306,7 @@ const HeroNavbar = () => {
   }, [open])
 
   return (
-    <header className='lm-pad-x relative z-20 flex items-center justify-between pt-[max(16px,calc(1.7*var(--u)))]'>
+    <header className='lm-pad-x relative z-40 flex items-center justify-between pt-[max(16px,calc(1.7*var(--u)))]'>
       <a href='#top' className='lm-nav-logo flex shrink-0 items-center' aria-label={`${BRAND} home`}>
         {LOGO.src ? <LogoIntro /> : BRAND}
       </a>
@@ -1344,8 +1344,7 @@ const HeroNavbar = () => {
           aria-expanded={open}
           aria-controls='lm-mobile-menu'
           onClick={() => setOpen(v => !v)}
-          style={revealStyle({ delay: NAV_INTRO.cta, y: 5, duration: 0.45 })}
-          className='lm-enter border-lm-ink/15 text-lm-ink flex size-10 shrink-0 items-center justify-center rounded-full border md:hidden'
+          className='border-lm-ink/15 text-lm-ink bg-lm-card relative z-50 flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full border md:hidden'
         >
           {open ? <X aria-hidden className='size-[18px]' /> : <Menu aria-hidden className='size-[18px]' />}
         </button>
@@ -1356,13 +1355,13 @@ const HeroNavbar = () => {
           <m.nav
             id='lm-mobile-menu'
             aria-label='Primary'
-            className='lm-pad-x absolute inset-x-0 top-full z-30 mt-3 md:hidden'
-            initial={{ opacity: 0, transform: 'translateY(-8px)' }}
-            animate={{ opacity: 1, transform: 'translateY(0px)' }}
-            exit={{ opacity: 0, transform: 'translateY(-8px)' }}
-            transition={reduce ? { duration: 0 } : { duration: 0.25, ease: EASE }}
+            className='lm-pad-x absolute inset-x-0 top-full z-50 mt-3 md:hidden'
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={reduce ? { duration: 0 } : { duration: 0.22, ease: EASE }}
           >
-            <ul className='bg-lm-card border-lm-ink/10 ml-auto flex w-full max-w-[280px] flex-col rounded-2xl border p-2 shadow-[0_18px_40px_-20px_rgb(18_18_18/0.35)]'>
+            <ul className='bg-lm-card border-lm-ink/10 ml-auto flex w-full max-w-[280px] flex-col rounded-2xl border p-2 shadow-[0_18px_40px_-20px_rgb(18_18_18/0.35)]' style={{ backgroundColor: '#f8f6f1', color: '#121212' }}>
               {NAV_LINKS.map(link => (
                 <li key={link.label}>
                   <a
@@ -1610,37 +1609,35 @@ const BLOCK_CSS = `/* Theme tokens of the block, scoped to the component */
   --font-lm-sans: 'Figtree', ui-sans-serif, system-ui, sans-serif;
 }
 
-/* Utilities for the block's own tokens (the host Tailwind does not know them) */
-@layer utilities {
-  .border-lm-ink\\/10 {
-    border-color: color-mix(in srgb, #121212 10%, transparent);
+/* Utilities for the block's own tokens (unlayered so they always apply over host base styles) */
+.border-lm-ink\\/10 {
+  border-color: color-mix(in srgb, #121212 10%, transparent);
+}
+.border-lm-ink\\/15 {
+  border-color: color-mix(in srgb, #121212 15%, transparent);
+}
+.bg-lm-card {
+  background-color: var(--color-lm-card, #f8f6f1);
+}
+.bg-lm-primary {
+  background-color: var(--color-lm-primary, #d24b3e);
+}
+.font-lm-sans {
+  font-family: var(--font-lm-sans);
+}
+.text-lm-body {
+  color: var(--color-lm-body, #4a4a48);
+}
+.text-lm-ink {
+  color: var(--color-lm-ink, #121212);
+}
+@media (hover: hover) {
+  .hover\\:text-lm-primary:hover {
+    color: var(--color-lm-primary, #d24b3e);
   }
-  .border-lm-ink\\/15 {
-    border-color: color-mix(in srgb, #121212 15%, transparent);
-  }
-  .bg-lm-card {
-    background-color: var(--color-lm-card);
-  }
-  .bg-lm-primary {
-    background-color: var(--color-lm-primary);
-  }
-  .font-lm-sans {
-    font-family: var(--font-lm-sans);
-  }
-  .text-lm-body {
-    color: var(--color-lm-body);
-  }
-  .text-lm-ink {
-    color: var(--color-lm-ink);
-  }
-  @media (hover: hover) {
-    .hover\\:text-lm-primary:hover {
-      color: var(--color-lm-primary);
-    }
-  }
-  .focus-visible\\:text-lm-primary:focus-visible {
-    color: var(--color-lm-primary);
-  }
+}
+.focus-visible\\:text-lm-primary:focus-visible {
+  color: var(--color-lm-primary, #d24b3e);
 }
 
 /* Full-bleed size container; every measurement inside is in --u (1% of the hero's width). */
@@ -1648,6 +1645,7 @@ const BLOCK_CSS = `/* Theme tokens of the block, scoped to the component */
   container-type: inline-size;
   --u: 1cqw;
   min-height: 100svh;
+  background-color: #f8f6f1;
 }
 
 @media (min-width: 1024px) {
@@ -1675,15 +1673,17 @@ const BLOCK_CSS = `/* Theme tokens of the block, scoped to the component */
   }
 }
 
-/* Paper grain over the card and the artwork */
-.lm-grain::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.35 0 0 0 0 0.3 0 0 0 0 0.25 0 0 0 0.55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  mix-blend-mode: multiply;
-  opacity: 0.22;
+/* Paper grain over the card and the artwork (desktop only — SVG feTurbulence + multiply can render black on iOS Safari) */
+@media (hover: hover) and (pointer: fine) {
+  .lm-grain::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.35 0 0 0 0 0.3 0 0 0 0 0.25 0 0 0 0.55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    mix-blend-mode: multiply;
+    opacity: 0.22;
+  }
 }
 
 .lm-pad-x {
