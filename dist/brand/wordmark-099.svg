@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 137" width="600" height="137">
+  <!-- Three glyphs, each centred in a 200px slot, so the studio hero's intro can slice them at x = 0, 200, 400, 600. -->
+  <g font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="168" fill="#e04a3c" text-anchor="middle">
+    <text x="100" y="128">0</text>
+    <text x="300" y="128">9</text>
+    <text x="500" y="128">9</text>
+  </g>
+</svg>

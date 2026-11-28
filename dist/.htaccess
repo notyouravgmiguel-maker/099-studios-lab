@@ -1,0 +1,11 @@
+# React (BrowserRouter) on cPanel/Apache: send unknown paths to index.html,
+# but leave real files, folders and the PHP API alone.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+  RewriteRule ^api/ - [L]
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+  RewriteRule ^ index.html [L]
+</IfModule>

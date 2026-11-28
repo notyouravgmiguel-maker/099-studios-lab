@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" width="720" height="480">
+  <rect width="720" height="480" fill="#ff6b4a"/>
+  <rect x="36" y="36" width="648" height="408" rx="18" fill="none" stroke="#141414" stroke-opacity="0.25" stroke-width="2"/>
+  <circle cx="72" cy="72" r="7" fill="#141414" fill-opacity="0.5"/><circle cx="96" cy="72" r="7" fill="#141414" fill-opacity="0.35"/><circle cx="120" cy="72" r="7" fill="#141414" fill-opacity="0.2"/>
+  <text x="72" y="300" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="88" fill="#141414" letter-spacing="-3">VENDL</text>
+  <text x="76" y="352" font-family="Arial, sans-serif" font-weight="700" font-size="28" fill="#141414" fill-opacity="0.7">Checkout</text>
+  <text x="648" y="420" text-anchor="end" font-family="Arial, sans-serif" font-weight="700" font-size="20" fill="#141414" fill-opacity="0.5">099 STUDIOS</text>
+</svg>

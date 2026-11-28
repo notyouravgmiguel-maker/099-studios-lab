@@ -1,0 +1,7 @@
+node_modules/
+099-data/
+.claude/
+.qodo/
+*.tsbuildinfo
+.env
+.env.*

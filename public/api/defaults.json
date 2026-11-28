@@ -1,0 +1,106 @@
+{
+  "landingPage": "picker",
+  "profile": {
+    "name": "Miguel",
+    "legalName": "Oladipo Araniseoluwa",
+    "location": "Akure, Nigeria",
+    "lines": [
+      "I'm Miguel — Oladipo Araniseoluwa on paper.",
+      "Founder of 099 Labs and Vendl, building from Akure, Nigeria.",
+      "I design, build and ship web apps, mobile apps and landing pages, end to end."
+    ]
+  },
+  "links": {
+    "whatsapp": "https://wa.me/234XXXXXXXXXX",
+    "email": "hello@099labs.name.ng",
+    "github": "https://github.com/your-handle",
+    "x": "https://x.com/your-handle",
+    "linkedin": "https://www.linkedin.com/in/your-handle"
+  },
+  "vendl": {
+    "name": "Vendl",
+    "status": "Flagship product",
+    "tagline": "Sell online without the setup headache.",
+    "description": "Vendl is the 099 Labs flagship: a simple way for small businesses to put their products online, take orders and get paid. Replace this copy from the admin dashboard with the real pitch.",
+    "url": "",
+    "image": "/work/vendl-real.png",
+    "features": [
+      { "title": "Storefront in minutes", "text": "Add products, set prices and share one link." },
+      { "title": "Orders in one place", "text": "Every order, customer and payment on a single screen." },
+      { "title": "Built for mobile", "text": "Customers buy from their phones; you manage from yours." },
+      { "title": "Made in Akure", "text": "Designed around how local businesses actually sell." }
+    ],
+    "stats": [
+      { "value": "01", "label": "Flagship product" },
+      { "value": "2026", "label": "Building in public" },
+      { "value": "∞", "label": "Coffee consumed" }
+    ]
+  },
+  "builds": [
+    {
+      "slug": "099-studios-lab",
+      "title": "099 Studios Lab",
+      "tagline": "This site: a lab, portfolio and Vendl showcase",
+      "year": "2026",
+      "role": "Design & development",
+      "stack": ["React", "TypeScript", "Tailwind", "PHP"],
+      "image": "/work/lab-01.svg",
+      "url": "",
+      "repo": "",
+      "featured": true,
+      "body": "The lab you're on right now. Three hero directions, a Vendl showcase, a contact form that lands in my inbox, and an assistant that answers questions from my own notes.\n\nIt runs as a static React build on cPanel with a small PHP backend, so it's cheap to host and fast to load."
+    },
+    {
+      "slug": "project-02",
+      "title": "Project 02",
+      "tagline": "One line about what this build does",
+      "year": "2025",
+      "role": "Full stack",
+      "stack": ["Next.js", "Postgres"],
+      "image": "/work/project-02.svg",
+      "url": "",
+      "repo": "",
+      "featured": true,
+      "body": "Write about this build from the admin dashboard: the problem, what you built, what you learned and the results.\n\nBlank lines start new paragraphs."
+    },
+    {
+      "slug": "project-03",
+      "title": "Project 03",
+      "tagline": "One line about what this build does",
+      "year": "2025",
+      "role": "Mobile",
+      "stack": ["React Native", "Firebase"],
+      "image": "/work/project-03.svg",
+      "url": "",
+      "repo": "",
+      "featured": true,
+      "body": "Write about this build from the admin dashboard."
+    }
+  ],
+  "testimonials": [
+    {
+      "id": "sample-1",
+      "quote": "Sample testimonial — replace or unpublish this from the admin dashboard once real client words come in.",
+      "name": "Client name",
+      "role": "Founder",
+      "company": "Their company",
+      "published": true
+    },
+    {
+      "id": "sample-2",
+      "quote": "Another sample. Short, specific quotes about the result work best.",
+      "name": "Client name",
+      "role": "Product lead",
+      "company": "Their company",
+      "published": true
+    }
+  ],
+  "cta": {
+    "title": "Have something you want built?",
+    "text": "Tell me what you're working on. I reply within a day, usually sooner.",
+    "primaryLabel": "Start a project",
+    "primaryHref": "#contact",
+    "secondaryLabel": "Chat on WhatsApp",
+    "secondaryHref": "whatsapp"
+  }
+}
