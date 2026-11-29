@@ -8,8 +8,8 @@ import { usePageMeta } from '@/lib/seo'
 // The stories in the bubbles are illustrative; edit DEFAULT_DATA in cold-email-crowd-hero.tsx or pass `data`.
 export default function CrowdPage() {
   usePageMeta({
-    title: '099 Studios (Crowd) — Hire a Developer in Akure | Oladipo Araniseoluwa',
-    description: 'Need a developer in Akure, Nigeria? 099 Studios (Oladipo Araniseoluwa / Miguel) turns ideas into shipped web apps, mobile apps, and SaaS.',
+    title: '099 Studios (Crowd) — Software & Product Engineer | Oladipo Araniseoluwa',
+    description: 'Need a software engineer in Akure, Nigeria or remote? 099 Studios (Oladipo Araniseoluwa / Miguel) builds web, mobile, desktop, SaaS, and Edge-AI products.',
     path: '/crowd'
   })
   return (

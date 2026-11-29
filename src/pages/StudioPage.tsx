@@ -9,8 +9,8 @@ import { usePageMeta } from '@/lib/seo'
 // The figure on the stone is left out until there's character art: pass girl={{ src, hoverSrc, alt, width, height }}.
 export default function StudioPage() {
   usePageMeta({
-    title: '099 Studios (Studio) — Oladipo Araniseoluwa | Web & Mobile Developer in Akure',
-    description: '099 Studios by Miguel (Oladipo Araniseoluwa) in Akure, Nigeria — designing and shipping web platforms, mobile apps, and Vendl.',
+    title: '099 Studios (Studio) — Oladipo Araniseoluwa | Software & Product Engineer',
+    description: '099 Studios by Miguel (Oladipo Araniseoluwa) in Akure, Nigeria — engineering web, mobile, desktop, SaaS, and edge-AI products like Vendl, Onyx, and Wispr.',
     path: '/studio'
   })
   useEffect(() => {

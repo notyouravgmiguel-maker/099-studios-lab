@@ -22,8 +22,8 @@ const projects: HelixProject[] = [
 
 export default function HelixPage() {
   usePageMeta({
-    title: '099 Studios — Oladipo Araniseoluwa (Miguel) | Developer in Akure, Nigeria',
-    description: 'Portfolio & product lab of Oladipo Araniseoluwa (Miguel) in Akure, Ondo State, Nigeria. Full-stack web apps, mobile apps, SaaS, and Vendl.',
+    title: '099 Studios — Oladipo Araniseoluwa (Miguel) | Software & Product Engineer',
+    description: 'Product lab of Oladipo Araniseoluwa (Miguel) in Akure, Nigeria — engineering web, mobile, desktop (Rust/Electron/Tauri), SaaS, and Edge-AI systems.',
     path: '/helix'
   })
   return (
