@@ -127,6 +127,19 @@
       "repo": "",
       "featured": false,
       "body": "An interactive browser game build and experiment exploring real-time movement, survival pacing, and responsive controls."
+    },
+    {
+      "slug": "ekklesia",
+      "title": "Ekklesia (In Development)",
+      "tagline": "Cross-platform church members & community mobile app",
+      "year": "2026",
+      "role": "Mobile engineering",
+      "stack": ["React Native", "Expo", "TypeScript", "expo-router"],
+      "image": "/work/journal.svg",
+      "url": "",
+      "repo": "",
+      "featured": true,
+      "body": "Currently in active development — a cross-platform mobile app for church members built with React Native and Expo.\n\nIncludes biometric authentication, sermon audio playback, event calendar integration, secure local storage, and push notifications."
     }
   ],
   "testimonials": [
