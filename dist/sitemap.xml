@@ -26,13 +26,33 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://099labs.name.ng/builds/project-02</loc>
+    <loc>https://099labs.name.ng/builds/clinicflow</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://099labs.name.ng/builds/project-03</loc>
+    <loc>https://099labs.name.ng/builds/orbit-school-suite</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://099labs.name.ng/builds/onyx-browser</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://099labs.name.ng/builds/wispr</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://099labs.name.ng/builds/stockpilot</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://099labs.name.ng/builds/dead-mile</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
   </url>
 </urlset>
