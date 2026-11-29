@@ -38,3 +38,13 @@ export const postJson = <T>(url: string, body: unknown, admin = false) =>
     headers: { 'Content-Type': 'application/json', ...(admin ? { 'X-Lab-Admin': '1' } : {}) },
     body: JSON.stringify(body)
   })
+
+export const uploadAdminFile = (file: File) => {
+  const form = new FormData()
+  form.append('file', file)
+  return request<{ ok: boolean; url: string }>('/api/admin.php?action=upload', {
+    method: 'POST',
+    headers: { 'X-Lab-Admin': '1' },
+    body: form
+  })
+}

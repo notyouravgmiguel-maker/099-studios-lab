@@ -8,7 +8,7 @@
  * Talks to /api/admin.php (session cookie + X-Lab-Admin header on writes).
  */
 
-import { useEffect, useMemo, useState, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useMemo, useState, type ChangeEvent, type CSSProperties, type ReactNode } from "react";
 import { AnimatePresence, MotionConfig, motion } from "motion/react";
 import {
   ArrowDown,
@@ -36,9 +36,10 @@ import {
   Sun,
   Trash2,
   Type,
+  Upload,
   type LucideIcon,
 } from "lucide-react";
-import { ApiError, getJson, postJson } from "@/lib/api";
+import { ApiError, getJson, postJson, uploadAdminFile } from "@/lib/api";
 import type { Build, LandingPageMode, SiteContent, Testimonial } from "@/lib/content";
 import { Logo, SwirlMark } from "@/components/site/brand";
 
@@ -485,6 +486,36 @@ function ListEditor<T>({ items, titleOf, subOf, onAdd, addLabel, editor, onMove,
   );
 }
 
+function ImageUploadButton({ onUploaded }: { onUploaded: (url: string) => void }) {
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState("");
+  const pick = async (e: ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    e.target.value = "";
+    if (!file) return;
+    setBusy(true);
+    setErr("");
+    try {
+      const res = await uploadAdminFile(file);
+      onUploaded(res.url);
+    } catch (ex) {
+      setErr((ex as ApiError).message);
+    } finally {
+      setBusy(false);
+    }
+  };
+  return (
+    <div className="flex flex-col gap-1">
+      <label className="inline-flex h-9 w-fit cursor-pointer items-center gap-2 rounded-xl px-3 text-[12.5px] font-semibold transition" style={{ background: "var(--hv-well)", boxShadow: "inset 0 0 0 1px var(--hv-line)" }}>
+        {busy ? <Loader2 className="size-3.5 animate-spin" /> : <Upload className="size-3.5" />}
+        <span>{busy ? "Uploading…" : "Upload image"}</span>
+        <input type="file" accept="image/*" onChange={pick} disabled={busy} className="hidden" />
+      </label>
+      {err && <span className="text-[11.5px] text-red-400">{err}</span>}
+    </div>
+  );
+}
+
 function BuildsView({ draft, edit }: { draft: SiteContent; edit: (fn: (c: SiteContent) => void) => void }) {
   const set = (i: number, patch: Partial<Build>) => edit((c) => { c.builds[i] = { ...c.builds[i], ...patch }; });
   return (
@@ -509,7 +540,10 @@ function BuildsView({ draft, edit }: { draft: SiteContent; edit: (fn: (c: SiteCo
             <Field label="Stack (comma separated)" value={b.stack.join(", ")} onChange={(v) => set(i, { stack: v.split(",").map((s) => s.trim()).filter(Boolean) })} />
           </div>
           <div className="grid gap-3 @xl/hvwin:grid-cols-3">
-            <Field label="Image URL" value={b.image} onChange={(v) => set(i, { image: v })} hint="3:2 screenshot, e.g. /work/my-app.webp" />
+            <div className="flex flex-col gap-2">
+              <Field label="Image URL" value={b.image} onChange={(v) => set(i, { image: v })} hint="3:2 screenshot or upload below" />
+              <ImageUploadButton onUploaded={(url) => set(i, { image: url })} />
+            </div>
             <Field label="Live link" value={b.url} onChange={(v) => set(i, { url: v })} placeholder="https://" />
             <Field label="Code link" value={b.repo} onChange={(v) => set(i, { repo: v })} placeholder="https://github.com/…" />
           </div>
@@ -614,7 +648,10 @@ function ContentView({ draft, edit }: { draft: SiteContent; edit: (fn: (c: SiteC
         <div className="mt-3 grid gap-3">
           <Field label="Tagline" value={v.tagline} onChange={(val) => edit((c) => { c.vendl.tagline = val; })} />
           <Area label="Description" value={v.description} onChange={(val) => edit((c) => { c.vendl.description = val; })} />
-          <Field label="Screenshot URL" value={v.image} onChange={(val) => edit((c) => { c.vendl.image = val; })} hint="3:2 image, e.g. /work/vendl.webp" />
+          <div className="flex flex-col gap-2">
+            <Field label="Screenshot URL" value={v.image} onChange={(val) => edit((c) => { c.vendl.image = val; })} hint="3:2 image, e.g. /work/vendl-real.png or upload below" />
+            <ImageUploadButton onUploaded={(url) => edit((c) => { c.vendl.image = url; })} />
+          </div>
         </div>
         <p className="hv-muted mt-5 mb-2 text-[12.5px] font-semibold">Features</p>
         <div className="grid gap-3 @xl/hvwin:grid-cols-2">

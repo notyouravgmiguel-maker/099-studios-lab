@@ -99,6 +99,35 @@ switch ($action) {
         write_json('inquiries', $next);
         send_json(['ok' => true, 'inquiries' => $next]);
 
+    case 'upload':
+        require_method('POST');
+        require_admin(true);
+        $file = $_FILES['file'] ?? null;
+        if (!is_array($file) || ($file['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_OK) {
+            send_json(['error' => 'No file uploaded or upload failed.'], 400);
+        }
+        if (($file['size'] ?? 0) > 5 * 1024 * 1024) {
+            send_json(['error' => 'Image must be 5MB or smaller.'], 422);
+        }
+        $ext = strtolower(pathinfo((string) ($file['name'] ?? ''), PATHINFO_EXTENSION));
+        $allowed = ['png', 'jpg', 'jpeg', 'webp', 'gif', 'svg'];
+        if (!in_array($ext, $allowed, true)) {
+            send_json(['error' => 'Allowed formats: PNG, JPG, WebP, GIF, SVG.'], 422);
+        }
+        if ($ext !== 'svg' && @getimagesize((string) $file['tmp_name']) === false) {
+            send_json(['error' => 'File is not a valid image.'], 422);
+        }
+        $uploadDir = dirname(__DIR__) . DIRECTORY_SEPARATOR . 'uploads';
+        if (!is_dir($uploadDir) && !@mkdir($uploadDir, 0755, true)) {
+            send_json(['error' => 'Could not create uploads folder.'], 500);
+        }
+        $filename = 'img_' . date('Ymd_His') . '_' . bin2hex(random_bytes(4)) . '.' . $ext;
+        $dest = $uploadDir . DIRECTORY_SEPARATOR . $filename;
+        if (!@move_uploaded_file((string) $file['tmp_name'], $dest)) {
+            send_json(['error' => 'Failed to save uploaded image.'], 500);
+        }
+        send_json(['ok' => true, 'url' => '/uploads/' . $filename]);
+
     default:
         send_json(['error' => 'Unknown action'], 404);
 }
