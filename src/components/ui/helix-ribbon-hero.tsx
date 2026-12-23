@@ -92,13 +92,14 @@ export const easeSine = (t: number) => 0.5 - 0.5 * Math.cos(Math.PI * t)
 export const PHASE = {
   bio: [0, 0.1],
   split: [0.1, 0.52],
-  helix: [0.02, 0.98],
+  // runs past 1 so the ribbon is still leaving when the pin ends, with no empty screen after it
+  helix: [0.02, 1.2],
   grid: [0.53, 0.63],
   gridStagger: 0.026,
   gridScroll: [0.8, 1],
   /** reduced motion: fades in place instead */
   calmOut: [0.04, 0.2],
-  calmIn: [0.42, 0.58],
+  calmIn: [0.12, 0.28],
 }
 
 /** Cards per helix turn, and the turn's rise in card heights. */
@@ -213,12 +214,11 @@ export default function HelixRibbonHero({
   const countRef = React.useRef(null as HTMLDivElement | null)
   const footRef = React.useRef(null as HTMLDivElement | null)
   const gridRef = React.useRef(null as HTMLDivElement | null)
-  // The ribbon's lower end leaves the screen last, while the grid lands, so
-  // the grid's six sit at its upper end and are gone before their tiles arrive.
   const ribbon = projects.slice(0, 12).reverse()
-  const tiles: HelixProject[] = []
   const [ready, setReady] = React.useState(false)
   const [reduced, setReduced] = React.useState(false)
+  // Reduced motion hides the ribbon, so a still grid shows the projects instead.
+  const tiles = reduced ? projects.slice(0, 6) : []
 
   // Lay out once the faces are in (or after 2.5 s without them), so the
   // headline is measured once and its intro plays once.

@@ -4,7 +4,7 @@ import { THEMES } from '@/components/site/theme'
 import { usePageMeta } from '@/lib/seo'
 
 // Hero direction A. 3:2 screenshots in public/work (1200x800).
-// Up to 12 ride the helix; the first 6 land in the closing grid, so Vendl goes first.
+// Up to 12 ride the helix; the first 6 are the still grid for reduced motion, so Vendl goes first.
 const projects: HelixProject[] = [
   { src: '/work/vendl.webp', title: 'Vendl' },
   { src: '/work/kick-it.webp', title: 'Kick It' },
