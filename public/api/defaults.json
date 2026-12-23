@@ -25,15 +25,36 @@
     "url": "",
     "image": "/work/vendl-real.png",
     "features": [
-      { "title": "Storefront in minutes", "text": "Add products, set prices and share one link." },
-      { "title": "Orders in one place", "text": "Every order, customer and payment on a single screen." },
-      { "title": "Built for mobile", "text": "Customers buy from their phones; you manage from yours." },
-      { "title": "Made in Akure", "text": "Designed around how local businesses actually sell." }
+      {
+        "title": "Storefront in minutes",
+        "text": "Add products, set prices and share one link."
+      },
+      {
+        "title": "Orders in one place",
+        "text": "Every order, customer and payment on a single screen."
+      },
+      {
+        "title": "Built for mobile",
+        "text": "Customers buy from their phones; you manage from yours."
+      },
+      {
+        "title": "Made in Akure",
+        "text": "Designed around how local businesses actually sell."
+      }
     ],
     "stats": [
-      { "value": "01", "label": "Flagship product" },
-      { "value": "2026", "label": "Building in public" },
-      { "value": "∞", "label": "Coffee consumed" }
+      {
+        "value": "01",
+        "label": "Flagship product"
+      },
+      {
+        "value": "2026",
+        "label": "Building in public"
+      },
+      {
+        "value": "∞",
+        "label": "Coffee consumed"
+      }
     ]
   },
   "builds": [
@@ -43,8 +64,14 @@
       "tagline": "Product lab, portfolio & Vendl showcase",
       "year": "2026",
       "role": "Design & development",
-      "stack": ["React 19", "TypeScript", "Tailwind v4", "PHP", "MySQL"],
-      "image": "/work/lab-01.svg",
+      "stack": [
+        "React 19",
+        "TypeScript",
+        "Tailwind v4",
+        "PHP",
+        "MySQL"
+      ],
+      "image": "/work/099-studios-lab.webp",
       "url": "https://099labs.name.ng",
       "repo": "https://github.com/notyouravgmiguel-maker/099-studios-lab",
       "featured": true,
@@ -56,8 +83,13 @@
       "tagline": "Multi-specialty, multi-tenant clinic & EMR platform",
       "year": "2026",
       "role": "Full-stack architecture",
-      "stack": ["PHP 8+", "MySQL", "Multi-Tenant", "JavaScript"],
-      "image": "/work/project-02.svg",
+      "stack": [
+        "PHP 8+",
+        "MySQL",
+        "Multi-Tenant",
+        "JavaScript"
+      ],
+      "image": "/work/clinicflow.webp",
       "url": "",
       "repo": "",
       "featured": true,
@@ -69,8 +101,13 @@
       "tagline": "All-in-one Nigerian school management & CBT platform",
       "year": "2026",
       "role": "Full-stack developer",
-      "stack": ["PHP", "MySQL", "Tailwind CSS", "CBT"],
-      "image": "/work/project-03.svg",
+      "stack": [
+        "PHP",
+        "MySQL",
+        "Tailwind CSS",
+        "CBT"
+      ],
+      "image": "/work/orbit.webp",
       "url": "",
       "repo": "",
       "featured": true,
@@ -82,8 +119,14 @@
       "tagline": "Desktop web browser with Electron, SQLite & Rust core",
       "year": "2026",
       "role": "Systems & UI engineering",
-      "stack": ["Electron 33", "React 19", "TypeScript", "Rust", "SQLite"],
-      "image": "/work/project-04.svg",
+      "stack": [
+        "Electron 33",
+        "React 19",
+        "TypeScript",
+        "Rust",
+        "SQLite"
+      ],
+      "image": "/work/onyx.webp",
       "url": "",
       "repo": "",
       "featured": true,
@@ -95,8 +138,14 @@
       "tagline": "Offline edge-AI church presentation & voice co-pilot",
       "year": "2026",
       "role": "Desktop & Edge-AI",
-      "stack": ["Rust", "Tauri v2", "React", "whisper.cpp", "rustfft"],
-      "image": "/work/project-05.svg",
+      "stack": [
+        "Rust",
+        "Tauri v2",
+        "React",
+        "whisper.cpp",
+        "rustfft"
+      ],
+      "image": "/work/wispr.webp",
       "url": "",
       "repo": "",
       "featured": true,
@@ -108,8 +157,14 @@
       "tagline": "MySQL-backed inventory, POS & storefront platform",
       "year": "2026",
       "role": "Full-stack developer",
-      "stack": ["React", "Vite", "Node.js", "Express", "MySQL"],
-      "image": "/work/project-06.svg",
+      "stack": [
+        "React",
+        "Vite",
+        "Node.js",
+        "Express",
+        "MySQL"
+      ],
+      "image": "/work/stockpilot.webp",
       "url": "",
       "repo": "",
       "featured": false,
@@ -118,15 +173,19 @@
     {
       "slug": "dead-mile",
       "title": "Dead Mile",
-      "tagline": "Game build & interactive web experiment",
+      "tagline": "Personal mod of Anslo's browser driving game",
       "year": "2026",
-      "role": "Game & web dev",
-      "stack": ["HTML5", "JavaScript", "Canvas"],
-      "image": "/work/archive.svg",
+      "role": "Modding experiment",
+      "stack": [
+        "HTML5",
+        "JavaScript",
+        "Canvas"
+      ],
+      "image": "/work/dead-mile.webp",
       "url": "",
       "repo": "",
       "featured": false,
-      "body": "An interactive browser game build and experiment exploring real-time movement, survival pacing, and responsive controls."
+      "body": "A personal experiment on top of Dead Mile, the endless driving game by Anslo (deadmile.io). The original game and all credit for it belong to Anslo.\n\nI added desert and coastal environments, a highway mode, a radar and minimap, a cassette-deck radio in the HUD, and route share links."
     },
     {
       "slug": "ekklesia",
@@ -134,12 +193,89 @@
       "tagline": "Cross-platform church members & community mobile app",
       "year": "2026",
       "role": "Mobile engineering",
-      "stack": ["React Native", "Expo", "TypeScript", "expo-router"],
-      "image": "/work/journal.svg",
+      "stack": [
+        "React Native",
+        "Expo",
+        "TypeScript",
+        "expo-router"
+      ],
+      "image": "/work/ekklesia.webp",
       "url": "",
       "repo": "",
       "featured": true,
       "body": "Currently in active development — a cross-platform mobile app for church members built with React Native and Expo.\n\nIncludes biometric authentication, sermon audio playback, event calendar integration, secure local storage, and push notifications."
+    },
+    {
+      "slug": "kick-it",
+      "title": "Kick It",
+      "tagline": "Event tickets for parties, concerts and comedy across Nigeria",
+      "year": "2026",
+      "role": "Full-stack & mobile development",
+      "stack": [
+        "PHP",
+        "MySQL",
+        "React Native",
+        "Expo",
+        "Paystack"
+      ],
+      "image": "/work/kick-it.webp",
+      "url": "",
+      "repo": "",
+      "featured": true,
+      "body": "A ticketing platform for Nigerian events: buyers find what's on and pay for tickets, and organizers put an event up and start selling.\n\nIt has a landing page, an Expo mobile app, a dashboard for organizers and an admin panel, all on one PHP and MySQL API.\n\nPaystack splits each payment, so an organizer's share settles to their own bank account. Voucher codes, refunds for cancelled events, buyer and organizer chat, and event approval are built in."
+    },
+    {
+      "slug": "dosedash",
+      "title": "DoseDash",
+      "tagline": "Pharmacy point of sale, stock and expiry management",
+      "year": "2026",
+      "role": "Full-stack development",
+      "stack": [
+        "PHP",
+        "MySQL",
+        "JavaScript",
+        "Multi-Tenant"
+      ],
+      "image": "/work/dosedash.webp",
+      "url": "",
+      "repo": "",
+      "featured": true,
+      "body": "Pharmacy management that covers the counter and the stockroom: sales, receipts, inventory batches, expiry clearance, returns and prescription records.\n\nStaff work in shifts with end-of-shift reconciliation. Owners get sales, product and tax reports, plus stock transfers between branches.\n\nIt also runs as a multi-tenant service with subscriptions, and includes an AI symptom checker that supports the pharmacist's own judgment."
+    },
+    {
+      "slug": "storedash",
+      "title": "StoreDash",
+      "tagline": "Retail register and stock control for consumables shops",
+      "year": "2026",
+      "role": "Full-stack development",
+      "stack": [
+        "PHP",
+        "MySQL",
+        "JavaScript"
+      ],
+      "image": "/work/storedash.webp",
+      "url": "",
+      "repo": "",
+      "featured": true,
+      "body": "The retail sibling of DoseDash: a register and stockroom for shops that sell consumables.\n\nCashiers search or scan a barcode, sell a full roll or a single piece, and take cash, POS, transfer or split payments. Receipts come in several styles.\n\nBehind the counter there is stock receiving and adjustment, suppliers, customers, returns, shift closing and sales reports."
+    },
+    {
+      "slug": "campus-dining",
+      "title": "Campus Dining",
+      "tagline": "Order campus meals, skip the queue and earn points",
+      "year": "2026",
+      "role": "Full-stack development",
+      "stack": [
+        "React",
+        "Vite",
+        "PHP",
+        "MySQL"
+      ],
+      "image": "/work/campus-dining.webp",
+      "url": "",
+      "repo": "",
+      "featured": true,
+      "body": "A mobile-first campus food app where students browse the menu, order ahead, book tables and follow each order to pickup.\n\nFriends can split a bill by username, chat with the kitchen, and earn points through challenges, streaks and a leaderboard. The app is built in React on a PHP and MySQL API, and staff manage the menu, orders and promotions from an admin side.\n\nWallet top-ups are simulated for now; a live payment gateway is the next step."
     }
   ],
   "testimonials": [

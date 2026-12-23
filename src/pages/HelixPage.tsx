@@ -3,21 +3,21 @@ import SiteSections from '@/components/site/SiteSections'
 import { THEMES } from '@/components/site/theme'
 import { usePageMeta } from '@/lib/seo'
 
-// Hero direction A. Swap the /work/*.svg placeholders for real 3:2 screenshots (720×480 or larger).
+// Hero direction A. 3:2 screenshots in public/work (1200x800).
 // Up to 12 ride the helix; the first 6 land in the closing grid, so Vendl goes first.
 const projects: HelixProject[] = [
-  { src: '/work/vendl.svg', title: 'Vendl' },
-  { src: '/work/project-02.svg', title: 'Project 02' },
-  { src: '/work/project-03.svg', title: 'Project 03' },
-  { src: '/work/project-04.svg', title: 'Project 04' },
-  { src: '/work/project-05.svg', title: 'Project 05' },
-  { src: '/work/project-06.svg', title: 'Project 06' },
-  { src: '/work/vendl-checkout.svg', title: 'Vendl Checkout' },
-  { src: '/work/vendl-dashboard.svg', title: 'Vendl Dashboard' },
-  { src: '/work/lab-01.svg', title: 'Lab 01' },
-  { src: '/work/lab-02.svg', title: 'Lab 02' },
-  { src: '/work/journal.svg', title: 'Journal' },
-  { src: '/work/archive.svg', title: 'Archive' }
+  { src: '/work/vendl.webp', title: 'Vendl' },
+  { src: '/work/kick-it.webp', title: 'Kick It' },
+  { src: '/work/clinicflow.webp', title: 'ClinicFlow' },
+  { src: '/work/orbit.webp', title: 'Orbit' },
+  { src: '/work/onyx.webp', title: 'Onyx Browser' },
+  { src: '/work/wispr.webp', title: 'Wispr' },
+  { src: '/work/stockpilot.webp', title: 'StockPilot' },
+  { src: '/work/dosedash.webp', title: 'DoseDash' },
+  { src: '/work/storedash.webp', title: 'StoreDash' },
+  { src: '/work/campus-dining.webp', title: 'Campus Dining' },
+  { src: '/work/ekklesia.webp', title: 'Ekklesia' },
+  { src: '/work/099-studios-lab.webp', title: '099 Studios Lab' }
 ]
 
 export default function HelixPage() {

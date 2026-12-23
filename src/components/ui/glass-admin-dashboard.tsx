@@ -518,7 +518,36 @@ function ImageUploadButton({ onUploaded }: { onUploaded: (url: string) => void }
 
 function BuildsView({ draft, edit }: { draft: SiteContent; edit: (fn: (c: SiteContent) => void) => void }) {
   const set = (i: number, patch: Partial<Build>) => edit((c) => { c.builds[i] = { ...c.builds[i], ...patch }; });
+  const [note, setNote] = useState("");
+  // Saved content hides defaults.json, so builds shipped with a deploy only appear once they are added here.
+  const addShipped = async () => {
+    try {
+      const res = await fetch("/api/defaults.json", { cache: "no-store" });
+      if (!res.ok) throw new Error(String(res.status));
+      const shipped = ((await res.json()) as SiteContent).builds;
+      const missing = shipped.filter((b) => !draft.builds.some((d) => d.slug === b.slug));
+      // Only shipped placeholder art (/work/*.svg) is replaced, never an uploaded image.
+      const realImage = (d: Build) => (/^\/work\/.*\.svg$/.test(d.image) ? shipped.find((b) => b.slug === d.slug && b.image !== d.image)?.image : undefined);
+      const swapped = draft.builds.filter(realImage);
+      edit((c) => {
+        c.builds.forEach((d) => { d.image = realImage(d) ?? d.image; });
+        c.builds.push(...missing.filter((b) => !c.builds.some((d) => d.slug === b.slug)));
+      });
+      const done = [
+        missing.length && `Added ${missing.map((b) => b.title).join(", ")}.`,
+        swapped.length && `New images for ${swapped.map((b) => b.title).join(", ")}.`,
+      ].filter(Boolean);
+      setNote(done.length ? `${done.join(" ")} Click Save to publish.` : "Nothing to add: every shipped build is already here.");
+    } catch {
+      setNote("Could not load the shipped builds. Try again.");
+    }
+  };
   return (
+    <>
+    <div className="mb-3 flex flex-wrap items-center gap-3">
+      <button type="button" onClick={addShipped} className="hv-btn hv-sec h-9"><Plus className="size-4" /> Add shipped builds</button>
+      <span role="status" className="hv-muted text-xs">{note}</span>
+    </div>
     <ListEditor<Build>
       items={draft.builds}
       titleOf={(b) => b.title}
@@ -552,6 +581,7 @@ function BuildsView({ draft, edit }: { draft: SiteContent; edit: (fn: (c: SiteCo
         </>
       )}
     />
+    </>
   );
 }
 

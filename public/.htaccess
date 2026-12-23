@@ -10,3 +10,11 @@
   RewriteRule ^ - [L]
   RewriteRule ^ index.html [L]
 </IfModule>
+
+# The page names the current JS/CSS files, so browsers must recheck it after each deploy.
+<IfModule mod_headers.c>
+  <Files "index.html">
+    Header set Cache-Control "no-cache"
+    Header unset Expires
+  </Files>
+</IfModule>
