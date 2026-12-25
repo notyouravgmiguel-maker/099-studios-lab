@@ -112,13 +112,35 @@ function log_line(string $name, string $line): void
     @file_put_contents(data_dir() . DIRECTORY_SEPARATOR . $name . '.log', '[' . date('c') . '] ' . $line . "\n", FILE_APPEND | LOCK_EX);
 }
 
-/** Site content: what the admin saved, or the shipped defaults. */
+/** Site content: what the admin saved plus any builds shipped since, or the shipped defaults. */
 function site_content(): array
 {
     $saved = read_json('content', null);
-    if (is_array($saved)) return $saved;
     $defaults = json_decode((string) file_get_contents(__DIR__ . '/defaults.json'), true);
-    return is_array($defaults) ? $defaults : [];
+    $defaults = is_array($defaults) ? $defaults : [];
+    return is_array($saved) ? with_shipped_builds($saved, $defaults['builds'] ?? []) : $defaults;
+}
+
+/**
+ * Add builds that arrived with a deploy, and swap placeholder art (/work/*.svg) for shipped images.
+ * shippedBuilds goes to the admin and comes back on Save, so a build deleted there stays deleted.
+ */
+function with_shipped_builds(array $saved, array $shipped): array
+{
+    $shipped = array_column($shipped, null, 'slug');
+    $builds = $saved['builds'] ?? [];
+    foreach ($builds as &$b) {
+        $image = $shipped[$b['slug'] ?? '']['image'] ?? '';
+        if ($image !== '' && preg_match('~^/work/.*\.svg$~', $b['image'] ?? '')) $b['image'] = $image;
+    }
+    unset($b);
+    $known = array_merge($saved['shippedBuilds'] ?? [], array_column($builds, 'slug'));
+    foreach ($shipped as $slug => $b) {
+        if (!in_array($slug, $known, true)) $builds[] = $b;
+    }
+    $saved['builds'] = $builds;
+    $saved['shippedBuilds'] = array_keys($shipped);
+    return $saved;
 }
 
 function send_json($data, int $code = 200): void
