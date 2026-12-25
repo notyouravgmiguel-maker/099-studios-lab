@@ -276,6 +276,23 @@
       "repo": "",
       "featured": true,
       "body": "A mobile-first campus food app where students browse the menu, order ahead, book tables and follow each order to pickup.\n\nFriends can split a bill by username, chat with the kitchen, and earn points through challenges, streaks and a leaderboard. The app is built in React on a PHP and MySQL API, and staff manage the menu, orders and promotions from an admin side.\n\nWallet top-ups are simulated for now; a live payment gateway is the next step."
+    },
+    {
+      "slug": "numbers-123",
+      "title": "Numbers 123",
+      "tagline": "Counting games for kids learning 1 to 10",
+      "year": "2026",
+      "role": "Mobile app development",
+      "stack": [
+        "React Native",
+        "Expo",
+        "TypeScript"
+      ],
+      "image": "/work/numbers-123.webp",
+      "url": "",
+      "repo": "",
+      "featured": true,
+      "body": "A children's app that teaches counting, recognising and writing the numbers 1 to 10.\n\nEvery number gets its own set of 18 games, from drawing it and popping balloons to feeding a bear and launching a rocket. A Fun Zone adds bubble popping, a piano, painting and more, and the stars kids win fill a sticker book.\n\nThere are no ads and no accounts, and progress stays on the device. A grown-ups area sits behind a sum."
     }
   ],
   "testimonials": [
